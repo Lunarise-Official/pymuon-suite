@@ -132,8 +132,10 @@ Parameter file: {param}
                         )
                     )
 
+                    x, y, z = structure.get_scaled_positions()[-1]
+                    f.write(f"\tMuon fractional coordinates: {x:.6f} {y:.6f} {z:.6f}\n")
+
                     # update symbol and mass of defect in minimum energy structure
-                    structure = coll[np.argmin(E)].structures[0]
                     csp = structure.get_chemical_symbols()[:-1] + [
                         params.get("mu_symbol", "H:mu")
                     ]
